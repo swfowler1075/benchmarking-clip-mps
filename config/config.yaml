@@ -21,3 +21,8 @@ model:
   batch_size: 32
   learning_rate: 0.00005        # 5e-5
   epochs: 10
+
+benchmark:
+  batch_size: 32
+  num_trials: 3
+  limit_per_class: 10
