@@ -9,6 +9,7 @@ import statistics
 import yaml
 
 from awa2_dataset_loader import AwA2DatasetLoader
+from plot_results import generate_plots
 
 #Suppress Hub INFO/WARNING logs globally
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -197,6 +198,7 @@ def main():
 
     if results:
         save_results_csv(results, PROJECT_ROOT / "results" / "benchmark_results.csv")
+        generate_plots()
 
 
 if __name__ == "__main__":

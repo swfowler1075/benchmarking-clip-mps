@@ -1,6 +1,7 @@
 # Core Machine Learning Framework
 torch>=2.2.0
 torchvision>=0.17.0
+matplotlib>=3.11.0
 
 # Foundation Model Access (CLIP Weights)
 transformers>=4.38.0
