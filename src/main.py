@@ -8,9 +8,6 @@ from pathlib import Path
 import statistics
 import yaml
 
-import mlflow #https://mlflow.org/docs/latest/ml/
-
-
 from awa2_dataset_loader import AwA2DatasetLoader
 
 #Suppress Hub INFO/WARNING logs globally
@@ -38,10 +35,6 @@ Role: Benchmark Orchestrator & MLflow Experiment Logger
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DB_PATH = PROJECT_ROOT / "results//mlflow.db"
-mlflow.set_tracking_uri(f"sqlite:///{DB_PATH}")
-mlflow.set_registry_uri(f"sqlite:///{DB_PATH}")
-mlflow.set_experiment("CLIP-AwA2-MPS-Benchmark")
 
 
 def build_eval_samples(
@@ -200,25 +193,7 @@ def main():
         )
         results.append(res)
 
-        # with mlflow.start_run(run_name=f"{device}_{precision}_bs{batch_size}"):
-        #     mlflow.log_params({
-        #         "model_name": model_name,
-        #         "device": device,
-        #         "precision": precision,
-        #         "batch_size": batch_size,
-        #         "num_trials": num_trials,
-        #         "num_images": len(image_paths),
-        #         "template": template,
-        #     })
-        #     mlflow.log_metrics({
-        #         "text_encode_ms": res["text_encode_ms"],
-        #         "mean_total_ms": res["mean_total_ms"],
-        #         "std_total_ms": res["std_total_ms"],
-        #         "mean_batch_ms": res["mean_batch_ms"],
-        #         "throughput_img_sec": res["throughput_img_sec"],
-        #         "peak_memory_mb": res["peak_memory_mb"],
-        #         "top1_accuracy": res["top1_accuracy"],
-        #     })
+
 
     if results:
         save_results_csv(results, PROJECT_ROOT / "results" / "benchmark_results.csv")

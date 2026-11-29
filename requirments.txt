@@ -10,13 +10,9 @@ huggingface-hub>=0.20.0
 pandas>=2.2.0
 numpy>=1.26.0
 scikit-learn>=1.4.0
-fastapi>=0.115.0
-uvicorn>=0.32.0
-gunicorn>=23.0.0
-flask>=3.0.0
+
 
 # Experiment Tracking (SQLite + Alembic pinned for SQLAlchemy 2.0 compatibility)
-mlflow>=3.13.0
-sqlalchemy>=2.0.0,<2.1.0
-alembic>=1.14.0
 PyYAML>=6.0.1
+
+
